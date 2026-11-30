@@ -1,3 +1,8 @@
+# Self Assessment Questions
+# Q1: Filling feels the most ambiguous. I filled missing quantities with the mean, but the 9,999 placeholders pulled the mean up to 11, so 94 orders got a quantity that is probably too high. On real data I would want to know why the quantity was blank, like a system error or a clerk skipping the field, and I would try to look up the real number in the order system before guessing.
+# Q2: I reread my comments and made sure each one says why, not just what. For example, the dropna comment explains that an order with no ID can't be traced and one with no date can't go on a timeline, and the drop_duplicates comment explains that keeping them would count sales twice.
+# Q3: The most important thing was the max quantity of 9,999. Just 3 typed placeholders created almost $150,000 of fake revenue and made the average order look more than twice as big as the median. I didn't expect three rows out of almost 4,700 to throw off the numbers that much.
+
 import pandas as pd
 
 # --- Exercise 1 ---
