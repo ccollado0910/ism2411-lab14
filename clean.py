@@ -76,3 +76,13 @@ print(df.describe())
 # The 9,999 orders are clearly an error, not real sales, so I drop them.
 df = df[df['quantity_sold'] != 9999]
 print(df.shape)
+
+# --- Exercise 7 ---
+df.to_csv('data/clean_sales.csv', index=False)
+
+check = pd.read_csv('data/clean_sales.csv')
+check.info()
+# order_date comes back as str because a CSV file is just text and has no date type.
+
+check = pd.read_csv('data/clean_sales.csv', parse_dates=['order_date'])
+check.info()
