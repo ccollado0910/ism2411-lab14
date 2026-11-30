@@ -50,3 +50,29 @@ df['unit_price'] = df['unit_price'].str.replace('$', '').str.replace(',', '').as
 df['quantity_sold'] = df['quantity_sold'].astype(int)
 df['revenue'] = (df['unit_price'] * df['quantity_sold']).round(2)
 print(df.dtypes)
+
+# --- Exercise 5 ---
+print(df.duplicated().sum())
+# These rows match on every column, so they are the same order entered twice.
+# Keeping them would count those sales double.
+df = df.drop_duplicates()
+print(df.shape)
+
+# --- Exercise 6 ---
+print(df.describe())
+
+# Suspicious statistics:
+# 1. quantity_sold has a max of 9,999, but 75% of orders are 7 units or less. Nobody orders
+#    9,999 staplers. It's a placeholder someone typed, and it turns those orders into fake
+#    revenue of up to $59,994.
+# 2. quantity_sold has a mean of about 11.6 but a median of 3. The 9,999s pull the mean way
+#    up. That also means the mean I used to fill missing quantities in Exercise 3 (11) was
+#    too high, and the median would have been a safer choice.
+# 3. unit_price and revenue have negative minimums (-$1,774.99 and -$3,268). These are
+#    returns, where money went back to the customer, so they are real and I keep them.
+# 4. quantity_sold has a min of 0. These could be canceled orders. They add $0 revenue,
+#    so I keep them, but I would ask the sales team what they mean.
+
+# The 9,999 orders are clearly an error, not real sales, so I drop them.
+df = df[df['quantity_sold'] != 9999]
+print(df.shape)
